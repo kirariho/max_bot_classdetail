@@ -1,5 +1,6 @@
 package ru.classdetail.bot.max.config;
 
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import ru.classdetail.bot.client.ApiClient;
@@ -8,11 +9,13 @@ import ru.classdetail.bot.client.api.MessagesApi;
 import ru.classdetail.bot.client.api.SubscriptionsApi;
 import ru.classdetail.bot.client.api.UploadApi;
 
+@Slf4j
 @Configuration
 public class MaxClientConfig {
 
     @Bean
     public ApiClient maxApiClient(MaxProperties properties) {
+
         ApiClient client = new ApiClient();
         client.updateBaseUri(properties.getUrl());
         client.setRequestInterceptor(request ->

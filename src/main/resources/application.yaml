@@ -3,13 +3,23 @@ spring:
     name: bot
   config:
     import: "optional:configtree:/run/secrets/"
+  logging:
+    level:
+      ru.classdetail.bot.max: DEBUG
   datasource:
-    url: jdbc:postgresql://postgresql:5432/${DB_NAME}
+    url: jdbc:postgresql://localhost:5432/${DB_NAME}
     username: ${DB_USERNAME}
+    password: ${DB_PASS}
     driver-class-name: org.postgresql.Driver
   rabbitmq:
     host: rabbitmq
     username: bot
+
+  jpa:
+    database: POSTGRESQL
+    show-sql: true
+    hibernate:
+      ddl-auto: update
 
 max:
   url: https://platform-api2.max.ru

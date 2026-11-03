@@ -13,20 +13,21 @@ secrets:
     external: true
   rabbitmq.default.conf:
     external: true
-#  nginx_privkey:
-#    file: ./nginx/ssl/privkey.pem
+  nginx_privkey:
+    file: ./nginx/ssl/privkey.pem
 
 services:
 #  nginx:
-#    container_name: nginx
 #    image: nginx:1.31.8-alpine
-#    restart: always
 #    ports:
 #      - "443:443"
 #    depends_on:
 #      - max_bot
 #    networks:
 #      - app-network
+#    deploy:
+#      restart_policy:
+#        condition: on-failure
 #    volumes:
 #      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
 #      - ./nginx/ssl:/etc/nginx/ssl:ro
