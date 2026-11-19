@@ -28,13 +28,14 @@ dependencies {
             "org.springframework.boot:spring-boot-starter-data-jpa:4.1.1",
             'org.openapitools:openapi-generator:7.25.0',
             'org.springframework.boot:spring-boot-starter-web',
-            'org.springdoc:springdoc-openapi-ui:1.6.6',
             'io.swagger.core.v3:swagger-annotations:2.2.14',
             'jakarta.validation:jakarta.validation-api',
             "one.gfw:javax.annotation-api:1.3.2",
             "org.openapitools:jackson-databind-nullable:0.2.12",
             "org.junit.jupiter:junit-jupiter-api:6.1.3",
-            "org.springframework:spring-jdbc:7.0.9"
+            "org.springframework:spring-jdbc:7.0.9",
+            "org.springframework.boot:spring-boot-starter-amqp:4.1.1",
+            "org.liquibase:liquibase-core:5.0.4"
     )
 
     runtimeOnly('org.postgresql:postgresql')

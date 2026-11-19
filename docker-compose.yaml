@@ -13,8 +13,10 @@ secrets:
     external: true
   rabbitmq.default.conf:
     external: true
-  nginx_privkey:
-    file: ./nginx/ssl/privkey.pem
+  ONE_C_AUTHORIZATION:
+    external: true
+#  nginx_privkey:
+#    file: ./nginx/ssl/privkey.pem
 
 services:
 #  nginx:
@@ -42,7 +44,7 @@ services:
       - postgres.password
     command: postgres -c max_connections=300
     healthcheck:
-      test: ["CMD_SHELL", "pg_isready -U ${DB_USERNAME} -d ${DB_NAME}"]
+      test: ["CMD-SHELL", "pg_isready -U root -d bot_class_detail"]
       interval: 5s
       timeout: 5s
       retries: 5
@@ -54,7 +56,7 @@ services:
       restart_policy:
         condition: on-failure
     volumes:
-      - pgdata:/var/lib/postgresql/18/data
+      - pgdata:/var/lib/postgresql
     networks:
       - app-network
 
@@ -91,12 +93,15 @@ services:
       - source: postgres.password
         target: spring.datasource.password
       - spring.rabbitmq.password
+      - ONE_C_AUTHORIZATION
     environment:
-      SPRING_DATASOURCE_URL: jdbc:postgresql://postgresql:5432/${DB_NAME}
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgresql:5432/bot_class_detail
       SPRING_DATASOURCE_USERNAME: root
       SPRING_CONFIG_IMPORT: "optional:configtree:/run/secrets/"
       SPRING_RABBITMQ_HOST: rabbitmq
       SPRING_RABBITMQ_USERNAME: bot
+      ONE_C_URL: http://192.168.101.25/1CPub/hs/MAX/CheckCode/
+      ONE_C_GET_ITEMS_BY_ARTICLE_URL: http://192.168.101.25/1CPub/hs/MAX/GetItemsByArticle/
     deploy:
       mode: replicated
       replicas: 1
@@ -112,9 +117,6 @@ services:
       update_config:
         parallelism: 1
         delay: 10s
-    build:
-      context: .
-      dockerfile: Dockerfile
     depends_on:
       - postgresql
       - rabbitmq

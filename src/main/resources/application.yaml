@@ -3,24 +3,30 @@ spring:
     name: bot
   config:
     import: "optional:configtree:/run/secrets/"
-  logging:
-    level:
-      ru.classdetail.bot.max: DEBUG
   datasource:
-    url: jdbc:postgresql://localhost:5432/${DB_NAME}
+    url: jdbc:postgresql://localhost:5432/bot_class_detail
     username: ${DB_USERNAME}
     password: ${DB_PASS}
     driver-class-name: org.postgresql.Driver
   rabbitmq:
     host: rabbitmq
     username: bot
-
   jpa:
     database: POSTGRESQL
     show-sql: true
     hibernate:
       ddl-auto: update
 
+logging:
+  level:
+    ru.classdetail.bot.max: DEBUG
+
 max:
   url: https://platform-api2.max.ru
   name: classdetail-bot
+
+integration:
+  one-c:
+    url: ${ONE_C_URL}
+    get-items-by-article-url: ${ONE_C_GET_ITEMS_BY_ARTICLE_URL}
+    authorization: ${ONE_C_AUTHORIZATION}

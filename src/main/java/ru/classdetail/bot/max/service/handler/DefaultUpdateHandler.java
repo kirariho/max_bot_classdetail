@@ -3,7 +3,6 @@ package ru.classdetail.bot.max.service.handler;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import ru.classdetail.bot.client.model.BotStartedUpdate;
-import ru.classdetail.bot.client.model.Message;
 import ru.classdetail.bot.client.model.MessageCreatedUpdate;
 import ru.classdetail.bot.client.model.Update;
 
@@ -14,7 +13,9 @@ public class DefaultUpdateHandler implements UpdateHandler {
     private final MessageHandler messageHandler;
     private final BotStartedHandler startedHandler;
 
-    public DefaultUpdateHandler(MessageHandler messageHandler, BotStartedHandler startedHandler){
+    public DefaultUpdateHandler(
+            MessageHandler messageHandler,
+            BotStartedHandler startedHandler){
         this.messageHandler = messageHandler;
         this.startedHandler = startedHandler;
     }

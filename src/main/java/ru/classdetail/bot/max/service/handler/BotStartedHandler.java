@@ -7,6 +7,7 @@ import ru.classdetail.bot.client.model.BotStartedUpdate;
 import ru.classdetail.bot.client.model.User;
 import ru.classdetail.bot.max.service.sender.MessageSender;
 import ru.classdetail.bot.model.BotUser;
+import ru.classdetail.bot.model.data.DialogStep;
 import ru.classdetail.bot.service.BotUserService;
 
 @Slf4j
@@ -52,7 +53,7 @@ public class BotStartedHandler{
         log.info("Пользователь запустил бота. ChatId = {}", chatId);
 
         if(payload != null && !payload.isBlank()){
-            log.info("Получен payload при запуске ботаю ChatId = {}", chatId);
+            log.info("Получен payload при запуске бота ChatId = {}", chatId);
         }
         BotUser botUser = botUserService.startDialog(
                 maxUser.getUserId(),
@@ -72,17 +73,26 @@ public class BotStartedHandler{
     }
 
     private void sendWelcomeMessage(BotUser botUser){
-        String  message = switch(botUser.getDialogStep()){
-            case WAITING_REGISTRATION_CODE ->
-                    "Здравствуйте! Для начала работы введите код регистрации, полученный у менеджера.";
-            case WAITING_CONTACT ->
-                    "Для продолжения регистрации отправьте свой контакт.";
-            case REGISTRATION_IN_PROGRESS ->
-                    "Ваша регистрация обрабатывается. Пожалуйста, подождите.";
-            case IDLE ->
-                    "С возвращением! Вы можете воспользоваться главным меню.";
-        };
         try{
+            if(botUser.getDialogStep() == DialogStep.WAITING_CONTACT){
+                messageSender.sendContactRequest(botUser.getChatId());
+                return;
+            }
+            String  message = switch(botUser.getDialogStep()){
+                case WAITING_REGISTRATION_CODE ->
+                        "Здравствуйте! Для начала работы введите код регистрации, полученный у менеджера.";
+                case REGISTRATION_IN_PROGRESS ->
+                        "Ваша регистрация обрабатывается. Пожалуйста, подождите.";
+                case WAITING_PRODUCT_ARTICLE ->
+                    "Введите артикул: ";
+                case WAITING_ORDER_FILE ->
+                        "Отправьте мне файл Excel: ";
+                case IDLE ->
+                        "С возвращением! Вы можете воспользоваться главным меню.";
+                case WAITING_CONTACT ->
+                       throw new IllegalStateException("Этот этап должен обрабатываться отдельно.");
+            };
+
             messageSender.sendMessage(message, botUser.getChatId());
 
         }catch(ApiException e){
