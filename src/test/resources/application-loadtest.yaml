@@ -1,0 +1,48 @@
+spring:
+  datasource:
+    # Нагрузочные тесты не должны ходить в боевую БД.
+    url: jdbc:postgresql://localhost:5432/bot_load_test
+    username: load
+    password: load
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+  # RabbitMQ не поднимается: публикация в тестах подменяется заглушкой.
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.amqp.autoconfigure.RabbitAutoConfiguration
+
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+
+logging:
+  level:
+    root: WARN
+    ru.classdetail.bot: WARN
+    liquibase: WARN
+
+bot:
+  order:
+    max-file-size-bytes: 10485760
+    # Таймауты и планировщики выключаем: они мешают чистому замеру.
+    result-timeout-seconds: 3600
+    timeout-check-interval-ms: 3600000
+    timeout-initial-delay-ms: 3600000
+    publish-retry-delay-ms: 3600000
+  files:
+    cleanup:
+      interval-ms: 3600000
+      initial-delay-ms: 3600000
+
+max:
+  url: http://127.0.0.1:1
+  token: load-test-token
+  webhook:
+    enabled: false
+
+integration:
+  one-c:
+    url: http://127.0.0.1:1/1C/CheckCode
+    get-items-by-article-url: http://127.0.0.1:1/1C/GetItemsByArticle
+    authorization: Basic load-test

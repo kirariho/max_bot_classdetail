@@ -1,0 +1,444 @@
+databaseChangeLog:
+  - changeSet:
+      id: 1-create-bot-user-table
+      author: postgres
+      preConditions:
+        onFail: MARK_RAN
+        not:
+          tableExists:
+            tableName: bot_user
+
+      changes:
+        - createTable:
+            tableName: bot_user
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: max_user_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+                    unique: true
+              - column:
+                  name: chat_id
+                  type: bigint
+              - column:
+                  name: max_name
+                  type: varchar(255)
+              - column:
+                  name: phone
+                  type: varchar(20)
+              - column:
+                  name: phone_verified
+                  type: boolean
+              - column:
+                  name: registration_code_used
+                  type: varchar(6)
+              - column:
+                  name: status
+                  type: varchar(50)
+              - column:
+                  name: dialog_step
+                  type: varchar(50)
+              - column:
+                  name: dialog_payload
+                  type: jsonb
+              - column:
+                  name: last_seen_at
+                  type: timestamp with time zone
+              - column:
+                  name: version
+                  type: integer
+              - column:
+                  name: created_at
+                  type: timestamp with time zone
+              - column:
+                  name: updated_at
+                  type: timestamp with time zone
+              - column:
+                  name: registered_at
+                  type: timestamp(6) with time zone
+
+  - changeSet:
+      id: 2-create-bot-order-table
+      author: postgres
+      preConditions:
+        onFail: MARK_RAN
+        not:
+          tableExists:
+            tableName: bot_order
+
+      changes:
+        - createTable:
+            tableName: bot_order
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: user_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+              - column:
+                  name: source
+                  type: varchar(20)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: chat_id
+                  type: bigint
+              - column:
+                  name: status
+                  type: varchar(30)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: one_c_document_id
+                  type: varchar(36)
+              - column:
+                  name: one_c_document_num
+                  type: varchar(20)
+              -  column:
+                   name: one_c_document_type
+                   type: varchar(50)
+              - column:
+                  name: one_c_document_date
+                  type: date
+              - column:
+                  name: item_count
+                  type: integer
+              - column:
+                  name: fail_reason
+                  type: varchar(64)
+              - column:
+                  name: max_invoice_mid
+                  type: varchar(64)
+              - column:
+                  name: max_file_token
+                  type: varchar(255)
+              - column:
+                  name: created_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+              - column:
+                  name: request_id
+                  type: uuid
+                  constraints:
+                    nullable: false
+                    unique: true
+
+#  - changeSet:
+#      id: 3-create-processed-update-table
+#      author: postgres
+#  #    preConditions:
+#  #      onFail: MARK_RAN
+#  #      not:
+#  #        tableExists:
+#  #          tableName: processed_update
+#
+#      changes:
+#        - createTable:
+#            tableName: processed_update
+#            columns:
+#              - column:
+#                  name: id
+#                  type: bigint
+#                  autoIncrement: true
+#                  constraints:
+#                    primaryKey: true
+#                    nullable: false
+#              - column:
+#                  name: update_id
+#                  type: bigint
+#                  constraints:
+#                    nullable: false
+#              - column:
+#                  name: update_type
+#                  type: varchar(64)
+#                  constraints:
+#                    nullable: false
+#              - column:
+#                  name: max_user_id
+#                  type: bigint
+#              - column:
+#                  name: chat_id
+#                  type: bigint
+#              - column:
+#                  name: message_id
+#                  type: bigint
+#              - column:
+#                  name: status
+#                  type: varchar(64)
+#              - column:
+#                  name: bot_order_id
+#                  type: bigint
+#              - column:
+#                  name: received_at
+#                  type: timestamp with time zone
+#                  constraints:
+#                    nullable: false
+#              - column:
+#                  name: processed_at
+#                  type: timestamp with time zone
+#              - column:
+#                  name: error_text
+#                  type: varchar(1000)
+
+  - changeSet:
+      id: 4-create-stored-file-table
+      author: postgres
+      preConditions:
+        onFail: MARK_RAN
+        not:
+          tableExists:
+            tableName: stored_file
+
+      changes:
+        - createTable:
+            tableName: stored_file
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: user_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+              - column:
+                  name: order_id
+                  type: bigint
+              - column:
+                  name: direction
+                  type: varchar(10)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: kind
+                  type: varchar(30)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: original_name
+                  type: varchar(255)
+              - column:
+                  name: content_type
+                  type: varchar(100)
+              - column:
+                  name: size_bytes
+                  type: bigint
+                  constraints:
+                    nullable: false
+              - column:
+                  name: storage
+                  type: varchar(10)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: storage_path
+                  type: varchar(500)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: max_file_id
+                  type: bigint
+              - column:
+                  name: max_token
+                  type: varchar(255)
+              - column:
+                  name: checksum_sha256
+                  type: varchar(255)
+              - column:
+                  name: created_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+              - column:
+                  name: expires_at
+                  type: timestamp with time zone
+
+  - changeSet:
+      id: 5-create-bot-files-table
+      author: postgres
+      preConditions:
+        onFail: MARK_RAN
+        not:
+          tableExists:
+            tableName: bot_files
+
+      changes:
+        - createTable:
+            tableName: bot_files
+            columns:
+              - column:
+                  name: id
+                  type: integer
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: max_user_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+              - column:
+                  name: file_name
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: content_type
+                  type: varchar(100)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: file_data
+                  type: bytea
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+              - column:
+                  name: expires_at
+                  type: timestamp with time zone
+              - column:
+                  name: stored_file_id
+                  type: bigint
+                  constraints:
+                    unique: true
+
+# Добавление foreign_key
+  - changeSet:
+      id: 6-add-bot-user-bot-order-foreign-key
+      author: postgres
+      preConditions:
+        onFail: MARK_RAN
+        and:
+          - tableExists:
+              tableName: bot_order
+          - tableExists:
+              tableName: bot_user
+          - not:
+              foreignKeyConstraintExists:
+                foreignKeyName: fk_bot_order_user
+
+      changes:
+        - addForeignKeyConstraint:
+            baseTableName: bot_order
+            baseColumnNames: user_id
+            referencedTableName: bot_user
+            referencedColumnNames: id
+            constraintName: fk_bot_order_user
+
+#  - changeSet:
+#      id: 7-add-bot-order-processed-update-foreign-key
+#      author: postgres
+##      preConditions:
+##        onFail: MARK_RAN
+##        and:
+##          - tableExists:
+##              tableName: processed_update
+##          - tableExists:
+##              tableName: bot_order
+##          - not:
+##              foreignKeyConstraintExists:
+##                foreignKeyName: fk_processed_bot_order
+#
+#      changes:
+#        - addForeignKeyConstraint:
+#            baseTableName: processed_update
+#            baseColumnNames: bot_order_id
+#            referencedTableName: bot_order
+#            referencedColumnNames: id
+#            constraintName: fk_processed_bot_order
+
+  - changeSet:
+      id: 8-add-stored-file-bot-user-foreign-key
+      author: postgres
+      preConditions:
+        onFail: MARK_RAN
+        and:
+          - tableExists:
+              tableName: stored_file
+          - tableExists:
+              tableName: bot_user
+          - not:
+              foreignKeyConstraintExists:
+                foreignKeyName: fk_stored_file_bot_user
+
+      changes:
+        - addForeignKeyConstraint:
+            baseTableName: stored_file
+            baseColumnNames: user_id
+            referencedTableName: bot_user
+            referencedColumnNames: id
+            constraintName: fk_stored_file_bot_user
+
+  - changeSet:
+      id: 9-add-stored-file-bot-order-foreign-key
+      author: postgres
+      preConditions:
+        onFail: MARK_RAN
+        and:
+          - tableExists:
+              tableName: stored_file
+          - tableExists:
+              tableName: bot_order
+          - not:
+              foreignKeyConstraintExists:
+                foreignKeyName: fk_stored_file_bot_order
+
+      changes:
+        - addForeignKeyConstraint:
+            baseTableName: stored_file
+            baseColumnNames: order_id
+            referencedTableName: bot_order
+            referencedColumnNames: id
+            constraintName: fk_stored_file_bot_order
+
+  - changeSet:
+      id: 10-add-bot-files-stored-file-foreign-key
+      author: postgres
+      preConditions:
+        onFail: MARK_RAN
+        and:
+          - tableExists:
+              tableName: bot_files
+          - tableExists:
+              tableName: stored_file
+          - not:
+              foreignKeyConstraintExists:
+                foreignKeyName: fk_bot_files_stored_file
+
+      changes:
+        - addForeignKeyConstraint:
+            baseTableName: bot_files
+            baseColumnNames: stored_file_id
+            referencedTableName: stored_file
+            referencedColumnNames: id
+            constraintName: fk_bot_files_stored_file

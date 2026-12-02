@@ -1,7 +1,9 @@
 package ru.classdetail.bot.max.order.data;
 
+import java.util.UUID;
+
 public record OrderMessageRequest(
-        String requestId,
+        UUID requestId,
         Long maxUserId,
         Long chatId,
         String filename,

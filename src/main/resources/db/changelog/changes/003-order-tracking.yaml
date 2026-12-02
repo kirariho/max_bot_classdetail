@@ -1,0 +1,100 @@
+databaseChangeLog:
+  - changeSet:
+      id: 12-add-order-result-tracking-columns
+      author: postgres
+      preConditions:
+        onFail: MARK_RAN
+        not:
+          columnExists:
+            tableName: bot_order
+            columnName: sent_at
+      changes:
+        - addColumn:
+            tableName: bot_order
+            columns:
+              - column:
+                  name: sent_at
+                  type: timestamp with time zone
+
+              - column:
+                  name: result_processed_at
+                  type: timestamp with time zone
+
+              - column:
+                  name: notified_at
+                  type: timestamp with time zone
+      rollback:
+        - dropColumn:
+            tableName: bot_order
+            columnName: notified_at
+        - dropColumn:
+            tableName: bot_order
+            columnName: result_processed_at
+        - dropColumn:
+            tableName: bot_order
+            columnName: sent_at
+
+  - changeSet:
+      id: 13-add-order-sent-at-index
+      author: postgres
+      preConditions:
+        onFail: MARK_RAN
+        not:
+          indexExists:
+            tableName: bot_order
+            indexName: idx_bot_order_status_sent_at
+      changes:
+        - createIndex:
+            tableName: bot_order
+            indexName: idx_bot_order_status_sent_at
+            columns:
+              - column:
+                  name: status
+              - column:
+                  name: sent_at
+      rollback:
+        - dropIndex:
+            tableName: bot_order
+            indexName: idx_bot_order_status_sent_at
+
+  - changeSet:
+      id: 14-add-file-expiry-indexes
+      author: postgres
+      preConditions:
+        onFail: MARK_RAN
+        not:
+          indexExists:
+            tableName: stored_file
+            indexName: idx_stored_file_expires_at
+      changes:
+        - createIndex:
+            tableName: stored_file
+            indexName: idx_stored_file_expires_at
+            columns:
+              - column:
+                  name: expires_at
+      rollback:
+        - dropIndex:
+            tableName: stored_file
+            indexName: idx_stored_file_expires_at
+
+  - changeSet:
+      id: 15-add-bot-files-expiry-index
+      author: postgres
+      preConditions:
+        onFail: MARK_RAN
+        not:
+          indexExists:
+            tableName: bot_files
+            indexName: idx_bot_files_expires_at
+      changes:
+        - createIndex:
+            tableName: bot_files
+            indexName: idx_bot_files_expires_at
+            columns:
+              - column:
+                  name: expires_at
+      rollback:
+        - dropIndex:
+            tableName: bot_files
+            indexName: idx_bot_files_expires_at

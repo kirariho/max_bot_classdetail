@@ -23,26 +23,26 @@ public class BotUser {
     @Column(name = "chat_id")
     private Long chatId;
 
-    @Column(name = "max_user_id", unique = true)
+    @Column(name = "max_user_id", unique = true, nullable = false)
     private Long maxUserId;
 
     @Column(name = "max_name")
     private String maxName;
 
-    @Column
+    @Column(length = 20)
     private String phone;
 
     @Column(name = "phone_verified")
     private boolean phoneVerified;
 
-    @Column(name = "registration_code_used")
+    @Column(name = "registration_code_used", length = 6)
     private String registrationCode;
 
-    @Column
+    @Column(length = 50)
     private String status;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "dialog_step")
+    @Column(name = "dialog_step", length = 50)
     private DialogStep dialogStep;
 
     @JdbcTypeCode(SqlTypes.JSON)

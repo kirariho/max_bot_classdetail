@@ -1,5 +1,6 @@
 package ru.classdetail.bot.max.product.client;
 
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.MediaType;
@@ -8,6 +9,7 @@ import org.springframework.web.client.RestClient;
 import ru.classdetail.bot.max.product.data.ProductSearchRequest;
 import ru.classdetail.bot.max.product.data.ProductSearchResponse;
 
+@Slf4j
 @Component
 public class OneCProductClient {
 
@@ -44,7 +46,7 @@ public class OneCProductClient {
             Throwable cause = e.getCause();
 
             while (cause != null) {
-                System.err.println(
+                log.error(
                         "Причина ошибки 1С: "
                                 + cause.getClass().getName()
                                 + " — "

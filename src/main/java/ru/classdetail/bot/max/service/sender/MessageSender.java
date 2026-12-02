@@ -26,6 +26,19 @@ public class MessageSender {
         return result;
     }
 
+    public SendMessageResult sendFile(String text, String token, Long chatId) throws ApiException {
+        if (token == null || token.isBlank())
+            throw new IllegalArgumentException("Отсутствует токен файла MAX.");
+
+        FileAttachmentRequest attachment = new FileAttachmentRequest()
+                .type("file")
+                .payload(new UploadedInfo().token(token));
+        NewMessageBody body = new NewMessageBody()
+                .text(text)
+                .attachments(List.of(attachment));
+        return messageApi.sendMessage(body, null, chatId, null);
+    }
+
     public void sendContactRequest(Long chatId) throws ApiException{
         RequestContactButton contactButton = new RequestContactButton()
                 .text("Поделиться контактом");

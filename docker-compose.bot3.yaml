@@ -1,0 +1,121 @@
+# Отдельный compose-файл для проверки bot3 в собственном стеке.
+# Имя стека: bot3. Ресурсы изолированы от стека `bot`:
+#   volume bot3_pgdata / bot3_rabbitmq_data, сеть bot3_app-network.
+# Секреты не пересоздаются — используются уже существующие в Swarm.
+# Порты публикуются только на loopback и не конфликтуют со стеком `bot`.
+
+secrets:
+  max.token:
+    external: true
+  max.bot.webhook.secret:
+    external: true
+  postgres.password:
+    external: true
+  spring.rabbitmq.password:
+    external: true
+  rabbitmq.default.conf:
+    external: true
+  ONE_C_AUTHORIZATION:
+    external: true
+
+services:
+  postgresql:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: bot_class_detail
+      POSTGRES_USER: root
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres.password
+    secrets:
+      - postgres.password
+    command: postgres -c max_connections=300
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U root -d bot_class_detail"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    deploy:
+      resources:
+        limits:
+          cpus: '2'
+          memory: 2G
+      restart_policy:
+        condition: on-failure
+    volumes:
+      - pgdata:/var/lib/postgresql
+    networks:
+      - app-network
+
+  rabbitmq:
+    image: rabbitmq:management-alpine
+    user: rabbitmq
+    # Уникальный Erlang-узел: старый стек уже занимает rabbit@rabbitmq,
+    # и оба брокера не могут одновременно работать под одним именем.
+    hostname: bot3-rabbitmq
+    environment:
+      RABBITMQ_CONFIG_FILES: /run/secrets
+    secrets:
+      - rabbitmq.default.conf
+    ports:
+      # 15673 — чтобы не конфликтовать с 15672 у стека bot.
+      - "127.0.0.1:15673:15672"
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "check_running"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    networks:
+      - app-network
+    deploy:
+      replicas: 1
+      restart_policy:
+        condition: on-failure
+
+  max_bot:
+    image: bot3-max-bot:1.0.0
+    secrets:
+      - max.token
+      - max.bot.webhook.secret
+      - source: postgres.password
+        target: spring.datasource.password
+      - spring.rabbitmq.password
+      - source: ONE_C_AUTHORIZATION
+        target: integration.one-c.authorization
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgresql:5432/bot_class_detail
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_CONFIG_IMPORT: "optional:configtree:/run/secrets/"
+      SPRING_RABBITMQ_HOST: rabbitmq
+      SPRING_RABBITMQ_USERNAME: bot
+      ONE_C_URL: http://192.168.101.25/1CPub/hs/MAX/CheckCode/
+      ONE_C_GET_ITEMS_BY_ARTICLE_URL: http://192.168.101.25/1CPub/hs/MAX/GetItemsByArticle/
+    deploy:
+      mode: replicated
+      replicas: 1
+      resources:
+        limits:
+          cpus: '2'
+          memory: 1536M
+        reservations:
+          cpus: '0.5'
+          memory: 512M
+      restart_policy:
+        condition: on-failure
+      update_config:
+        parallelism: 1
+        delay: 10s
+    depends_on:
+      - postgresql
+      - rabbitmq
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: overlay
+    attachable: true
+
+volumes:
+  rabbitmq_data:
+  pgdata:

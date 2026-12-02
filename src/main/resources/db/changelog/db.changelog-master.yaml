@@ -1,0 +1,10 @@
+databaseChangeLog:
+  - include:
+      file: changes/001-initial-schema.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: changes/002-order-rabbitmq.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: changes/003-order-tracking.yaml
+      relativeToChangelogFile: true

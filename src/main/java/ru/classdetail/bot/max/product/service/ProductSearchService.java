@@ -84,11 +84,5 @@ public class ProductSearchService {
                 || response.result().items().isEmpty())){
             throw new IllegalStateException("Статус FOUND не может быть установлен, если товары не были найдены.");
         }
-
-        if(response.result().status() == ProductSearchStatus.FOUND
-                && response.result().items() == null
-                && !response.result().items().isEmpty()){
-            throw new IllegalStateException("Статус FOUND не может быть установлен, если товары не были найдены.");
-        }
     }
 }

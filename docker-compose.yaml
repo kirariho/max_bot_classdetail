@@ -86,14 +86,15 @@ services:
 
 
   max_bot:
-    image: classdetail/max-bot:0.0.1
+    image: classdetail/max-bot:0.0.3
     secrets:
       - max.token
       - max.bot.webhook.secret
       - source: postgres.password
         target: spring.datasource.password
       - spring.rabbitmq.password
-      - ONE_C_AUTHORIZATION
+      - source: ONE_C_AUTHORIZATION
+        target: integration.one-c.authorization
     environment:
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgresql:5432/bot_class_detail
       SPRING_DATASOURCE_USERNAME: root

@@ -4,26 +4,67 @@ spring:
   config:
     import: "optional:configtree:/run/secrets/"
   datasource:
-    url: jdbc:postgresql://localhost:5432/bot_class_detail
+    url: jdbc:postgresql://postgres:5432/bot_class_detail
     username: ${DB_USERNAME}
     password: ${DB_PASS}
     driver-class-name: org.postgresql.Driver
   rabbitmq:
     host: rabbitmq
     username: bot
+    publisher-confirm-type: correlated
+    publisher-returns: true
+    template:
+      mandatory: true
   jpa:
     database: POSTGRESQL
     show-sql: true
     hibernate:
-      ddl-auto: update
+      ddl-auto: validate
+
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
 
 logging:
   level:
-    ru.classdetail.bot.max: DEBUG
+    liquibase: DEBUG
+    liquibase.changelog: DEBUG
+    liquibase.executor: DEBUG
+    org.springframework.boot.autoconfigure.liquibase: DEBUG
+#    org.springframework.boot.autoconfigure: DEBUG
+#    ru.classdetail.bot.max: DEBUG
+bot:
+  order:
+    max-file-size-bytes: 10485760
+    # Окно ожидания ответа 1С. Если ответа нет дольше, заказ переотправляется
+    # с тем же requestId (1С обязана вернуть ранее сформированный результат).
+    result-timeout-seconds: 600
+    timeout-check-interval-ms: 60000
+    timeout-initial-delay-ms: 60000
+    timeout-batch-size: 20
+    publish-retry-delay-ms: 60000
+  files:
+    cleanup:
+      # Как часто запускать очистку просроченных файлов.
+      interval-ms: 3600000
+      initial-delay-ms: 60000
+      # Размер одной пачки удаления: ограничивает длительность транзакции
+      # и потребление памяти на хостинге.
+      batch-size: 200
+      max-batches-per-run: 25
 
 max:
   url: https://platform-api2.max.ru
   name: classdetail-bot
+  webhook:
+    # false — работает Long Polling; true — приём событий через Webhook.
+    # Режимы взаимоисключающие: MAX не поддерживает оба одновременно.
+    enabled: ${MAX_WEBHOOK_ENABLED:false}
+    # Публичный HTTPS-адрес приёмника, например https://bot.example.com/max/webhook
+    url: ${MAX_WEBHOOK_URL:}
+    # Секрет подписки: MAX присылает его в заголовке X-Max-Bot-Api-Secret.
+    secret: ${MAX_WEBHOOK_SECRET:}
+    subscribe-on-startup: true
+    unsubscribe-on-shutdown: false
 
 integration:
   one-c:

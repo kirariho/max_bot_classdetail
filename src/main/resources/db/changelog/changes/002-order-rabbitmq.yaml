@@ -1,0 +1,44 @@
+databaseChangeLog:
+  - changeSet:
+      id: 11-add-order-publish-retry-fields
+      author: postgres
+      preConditions:
+        onFail: MARK_RAN
+        not:
+          columnExists:
+            tableName: bot_order
+            columnName: publish_attempts
+
+      changes:
+        - addColumn:
+            tableName: bot_order
+            columns:
+              - column:
+                  name: publish_attempts
+                  type: integer
+                  defaultValueNumeric: 0
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: next_retry_at
+                  type: timestamp with time zone
+
+        - sql:
+            comment: publish_attempts не может быть отрицательным
+            dbms: postgresql
+            sql: >
+              ALTER TABLE bot_order
+              ADD CONSTRAINT chk_bot_order_publish_attempts
+              CHECK (publish_attempts >= 0)
+      rollback:
+        - sql:
+            sql: >
+              ALTER TABLE bot_order
+              DROP CONSTRAINT IF EXISTS chk_bot_order_publish_attempts
+        - dropColumn:
+            tableName: bot_order
+            columnName: next_retry_at
+        - dropColumn:
+            tableName: bot_order
+            columnName: publish_attempts
