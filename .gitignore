@@ -35,3 +35,8 @@ out/
 
 ### VS Code ###
 .vscode/
+/build_bot3.log
+/deploy_bot3.log
+/deploy_bot3b.log
+/rmq_bot3.log
+/tests_build5.log
