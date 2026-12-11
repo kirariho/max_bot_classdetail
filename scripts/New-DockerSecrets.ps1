@@ -180,6 +180,9 @@ try {
     New-DockerSecret -Name 'postgres.password'          -Prompt 'Postgres password'
     New-DockerSecret -Name 'ONE_C_AUTHORIZATION'        -Prompt '1C authorization'
     New-DockerSecret -Name 'spring.datasource.password' -Prompt 'Spring datasource password'
+    New-DockerSecret -Name 'MAX_WEBHOOK_ENABLED' -Prompt 'MAX_WEBHOOK_ENABLED'
+    New-DockerSecret -Name 'MAX_WEBHOOK_SUBSCRIBE' -Prompt 'MAX_WEBHOOK_SUBSCRIBE'
+
 
     New-RabbitMqSecrets
 }

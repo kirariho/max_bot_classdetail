@@ -84,16 +84,19 @@ public class BotStartedHandler{
                 case REGISTRATION_IN_PROGRESS ->
                         "Ваша регистрация обрабатывается. Пожалуйста, подождите.";
                 case WAITING_PRODUCT_ARTICLE ->
-                    "Введите артикул: ";
+                        "Введите артикул: ";
                 case WAITING_ORDER_FILE ->
                         "Отправьте мне файл Excel: ";
                 case IDLE ->
                         "С возвращением! Вы можете воспользоваться главным меню.";
                 case WAITING_CONTACT ->
-                       throw new IllegalStateException("Этот этап должен обрабатываться отдельно.");
+                        throw new IllegalStateException("Этот этап должен обрабатываться отдельно.");
             };
 
             messageSender.sendMessage(message, botUser.getChatId());
+            if (botUser.getDialogStep() == DialogStep.IDLE) {
+                messageSender.sendMainMenu(botUser.getChatId());
+            }
 
         }catch(ApiException e){
             log.error("Не удалось отправить сообщение. ChatId={}",

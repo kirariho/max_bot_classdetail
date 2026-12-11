@@ -47,10 +47,11 @@ dependencies {
             "org.liquibase:liquibase-core",
             'com.fasterxml.jackson.core:jackson-databind',
             'com.fasterxml.jackson.datatype:jackson-datatype-jsr310',
-            "org.springframework.retry:spring-retry:2.0.13"
+            "org.springframework.retry:spring-retry:2.0.13",
+            'org.reactivestreams:reactive-streams:1.0.4'
     )
 
-    runtimeOnly('org.postgresql:postgresql')
+    runtimeOnly('org.postgresql:postgresql', 'org.reactivestreams:reactive-streams')
 
     testImplementation platform("org.junit:junit-bom:6.1.3")
 

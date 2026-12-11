@@ -3,11 +3,11 @@ package ru.classdetail.bot.max.config;
 import lombok.Getter;
 import lombok.Setter;
 import org.springframework.boot.context.properties.ConfigurationProperties;
-import org.springframework.context.annotation.Configuration;
+//import org.springframework.context.annotation.Configuration;
 
 @Getter
 @Setter
-@Configuration
+//@Configuration
 @ConfigurationProperties(prefix = "max")
 public class MaxProperties {
     private String url;

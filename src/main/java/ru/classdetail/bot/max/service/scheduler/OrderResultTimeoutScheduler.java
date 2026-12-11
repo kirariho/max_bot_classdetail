@@ -138,7 +138,7 @@ public class OrderResultTimeoutScheduler {
             return;
         }
 
-        if (!orderRequestService.claimNotification(order.getRequestId())) {
+        if (!orderRequestService.claimResultProcessing(order.getRequestId())) {
             return;
         }
 
@@ -148,6 +148,7 @@ public class OrderResultTimeoutScheduler {
                             + "Обратитесь к менеджеру.",
                     chatId
             );
+            messageSender.sendMainMenu(chatId);
         } catch (Exception e) {
             log.error(
                     "Не удалось уведомить пользователя о неуспешной обработке заказа. chatId={}",

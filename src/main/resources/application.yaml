@@ -1,16 +1,25 @@
 spring:
   application:
     name: bot
+
   config:
     import: "optional:configtree:/run/secrets/"
   datasource:
-    url: jdbc:postgresql://postgres:5432/bot_class_detail
+#    url: jdbc:postgresql://postgres:5432/bot_class_detail
+#Для отладки
+    url: jdbc:postgresql://localhost:5432/bot_class_detail
     username: ${DB_USERNAME}
     password: ${DB_PASS}
     driver-class-name: org.postgresql.Driver
   rabbitmq:
-    host: rabbitmq
-    username: bot
+#    host: rabbitmq
+#Для отладки
+    host: localhost
+    port: 5672
+    password: guest
+
+    username: guest
+
     publisher-confirm-type: correlated
     publisher-returns: true
     template:
@@ -24,12 +33,18 @@ spring:
   liquibase:
     change-log: classpath:db/changelog/db.changelog-master.yaml
 
+server:
+  port: 8080
+  forward-headers-strategy: native
+  tomcat:
+    connection-timeout: 30s
+
 logging:
   level:
     liquibase: DEBUG
     liquibase.changelog: DEBUG
     liquibase.executor: DEBUG
-    org.springframework.boot.autoconfigure.liquibase: DEBUG
+#    org.springframework.boot.autoconfigure.liquibase: DEBUG
 #    org.springframework.boot.autoconfigure: DEBUG
 #    ru.classdetail.bot.max: DEBUG
 bot:
@@ -55,15 +70,16 @@ bot:
 max:
   url: https://platform-api2.max.ru
   name: classdetail-bot
+  token: ${max_token}
   webhook:
     # false — работает Long Polling; true — приём событий через Webhook.
     # Режимы взаимоисключающие: MAX не поддерживает оба одновременно.
-    enabled: ${MAX_WEBHOOK_ENABLED:false}
+    enabled: ${MAX_WEBHOOK_ENABLED:true}
     # Публичный HTTPS-адрес приёмника, например https://bot.example.com/max/webhook
-    url: ${MAX_WEBHOOK_URL:}
+    url: ${MAX_WEBHOOK_URL}
     # Секрет подписки: MAX присылает его в заголовке X-Max-Bot-Api-Secret.
-    secret: ${MAX_WEBHOOK_SECRET:}
-    subscribe-on-startup: true
+    secret: ${MAX_WEBHOOK_SECRET}
+    subscribe-on-startup: ${MAX_WEBHOOK_SUBSCRIBE:true}
     unsubscribe-on-shutdown: false
 
 integration:

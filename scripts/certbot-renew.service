@@ -1,0 +1,16 @@
+[Unit]
+Description=Продление сертификата Let's Encrypt для MAX-бота
+Documentation=file:///opt/bot/nginx/README.md
+After=docker.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/bot
+Environment=BOT_DOMAIN=bot.example.ru
+Environment=STACK_NAME=bot
+ExecStart=/opt/bot/scripts/certbot-renew.sh
+
+# Логи — в journalctl -u certbot-renew-maxbot
+StandardOutput=journal
+StandardError=journal

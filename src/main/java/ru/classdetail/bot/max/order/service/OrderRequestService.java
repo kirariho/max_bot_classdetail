@@ -304,25 +304,34 @@ public class OrderRequestService {
     }
 
     /**
-     * Помечает, что пользователю отправлено итоговое уведомление по заказу.
-     * Повторный вызов не приводит к отправке повторного уведомления.
+     * Проверяет, отправлено ли уже итоговое уведомление по заказу.
+     * Состояние не изменяет — только читает.
      *
-     * @return true, если уведомление можно отправлять сейчас
+     * Используется перед отправкой файла в MAX, чтобы не слать
+     * повторно то, что уже успешно отправлено.
      */
-    @Transactional
-    public boolean claimNotification(UUID requestId) {
+    @Transactional(readOnly = true)
+    public boolean isNotified(UUID requestId) {
         BotOrder order = findOrderForUpdate(requestId);
 
-        if (order.getNotifiedAt() != null) {
-            log.info(
-                    "Уведомление по заказу уже отправлено пользователю. requestId={}",
-                    requestId
-            );
-            return false;
-        }
+        return order.getNotifiedAt() != null;
+    }
+
+    /**
+     * Помечает, что пользователю отправлено итоговое уведомление
+     * по заказу.
+     *
+     * Вызывается ТОЛЬКО после успешной отправки файла в MAX.
+     * Если отправка упала, отметка не ставится, и повторная
+     * обработка сообщения отправит заказ заново (подход at-least-once:
+     * гарантируем доставку, допуская редкий повтор при сбое между
+     * отправкой и фиксацией отметки).
+     */
+    @Transactional
+    public void markNotified(UUID requestId) {
+        BotOrder order = findOrderForUpdate(requestId);
 
         order.setNotifiedAt(Instant.now());
-        return true;
     }
 
     /**

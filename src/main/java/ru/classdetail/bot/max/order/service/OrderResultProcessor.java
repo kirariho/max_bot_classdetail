@@ -34,6 +34,13 @@ public class OrderResultProcessor {
     private static final String ZIP_CONTENT_TYPE = "application/zip";
     private static final String JSON_CONTENT_TYPE = "application/json";
 
+    /*
+     * MIME-тип Excel-файла, который вложен в ответный ZIP от 1С
+     * и отправляется пользователю вместо архива.
+     */
+    private static final String EXCEL_CONTENT_TYPE =
+            "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+
     private static final String RESULT_XLSX_NAME = "order-result.xlsx";
     private static final String RESULT_JSON_NAME = "order_result.json";
 
@@ -199,6 +206,11 @@ public class OrderResultProcessor {
 
         validateResult(result);
 
+        /*
+         * Исходный ZIP сохраняем как есть — он нужен для повторной
+         * обработки и аудита. В MAX же уходит не он, а вложенный
+         * order-result.xlsx: пользователю нужен файл заказа, а не архив.
+         */
         StoredFile resultFile = orderRequestService.saveResultFile(
                 order,
                 "order_result.zip",
@@ -209,9 +221,9 @@ public class OrderResultProcessor {
 
         if (token == null || token.isBlank()) {
             token = maxFileUploadService.upload(
-                    zipBytes,
-                    "order_result.zip",
-                    ZIP_CONTENT_TYPE
+                    resultXlsx,
+                    "order-result.xlsx",
+                    EXCEL_CONTENT_TYPE
             );
 
             orderRequestService.saveMaxFileToken(
@@ -221,17 +233,14 @@ public class OrderResultProcessor {
             );
         }
 
-        String summary = formatSummary(result)
-                + "\nЗапрос: " + requestId;
+        String summary = formatSummary(result);
 
-        if (!orderRequestService.claimNotification(requestId)) {
-            orderRequestService.markResultProcessed(
-                    requestId,
-                    OrderStatus.COMPLETED
-            );
-            return;
-        }
-
+        /*
+         * Подход at-least-once: сначала отправляем файл пользователю,
+         * и только после успешной отправки помечаем уведомление.
+         * Если отправка упадёт, отметка не ставится, и повторная
+         * обработка сообщения отправит файл заново.
+         */
         try {
             messageSender.sendFile(
                     summary,
@@ -245,10 +254,13 @@ public class OrderResultProcessor {
             );
         }
 
+        orderRequestService.markNotified(requestId);
+
         orderRequestService.markResultProcessed(
                 requestId,
                 OrderStatus.COMPLETED
         );
+        sendMainMenuAfterOrder(order.getChatId(), requestId);
 
         log.info(
                 "Результат заказа успешно обработан. requestId={}",
@@ -298,18 +310,9 @@ public class OrderResultProcessor {
                 error.errorCode()
         );
 
-        if (!orderRequestService.claimNotification(order.getRequestId())) {
-            orderRequestService.markResultProcessed(
-                    order.getRequestId(),
-                    OrderStatus.FAILED
-            );
-            return;
-        }
-
         try {
             messageSender.sendMessage(
                     "Не удалось обработать заказ в 1С.\n"
-                            + "Код ошибки: " + errorCode
                             + "\nПричина: " + safeText(error.message()),
                     order.getChatId()
             );
@@ -320,16 +323,33 @@ public class OrderResultProcessor {
             );
         }
 
+        /*
+         * Отметка ставится после успешной отправки, как и для ORDER_RESULT.
+         */
+        orderRequestService.markNotified(order.getRequestId());
+
         orderRequestService.markResultProcessed(
                 order.getRequestId(),
                 OrderStatus.FAILED
         );
+        sendMainMenuAfterOrder(order.getChatId(), order.getRequestId());
 
         log.warn(
                 "Заказ завершился окончательной ошибкой 1С. requestId={}, errorCode={}",
                 order.getRequestId(),
                 errorCode
         );
+    }
+
+    private void sendMainMenuAfterOrder(Long chatId, UUID requestId) {
+        try {
+            messageSender.sendMainMenu(chatId);
+        } catch (Exception e) {
+            // Результат заказа уже отправлен и зафиксирован. Ошибка меню
+            // не должна повторно доставить файл или сообщение об ошибке.
+            log.error("Не удалось отправить меню после обработки заказа. requestId={}, chatId={}",
+                    requestId, chatId, e);
+        }
     }
 
     private Map<String, byte[]> unzip(byte[] zipBytes) {

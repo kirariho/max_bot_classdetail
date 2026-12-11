@@ -1,0 +1,444 @@
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderRequestService.java:3: error: package lombok.extern.slf4j does not exist
+import lombok.extern.slf4j.Slf4j;
+                          ^
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderRequestService.java:4: error: package org.springframework.data.domain does not exist
+import org.springframework.data.domain.PageRequest;
+                                      ^
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderRequestService.java:5: error: package org.springframework.stereotype does not exist
+import org.springframework.stereotype.Service;
+                                     ^
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderRequestService.java:6: error: package org.springframework.transaction.annotation does not exist
+import org.springframework.transaction.annotation.Transactional;
+                                                 ^
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderRequestService.java:7: error: package ru.classdetail.bot.max.order.data does not exist
+import ru.classdetail.bot.max.order.data.OrderFilePayload;
+                                        ^
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderRequestService.java:8: error: package ru.classdetail.bot.max.order.data does not exist
+import ru.classdetail.bot.max.order.data.OrderMessageRequest;
+                                        ^
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderRequestService.java:9: error: package ru.classdetail.bot.max.order.model does not exist
+import ru.classdetail.bot.max.order.model.BotFile;
+                                         ^
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderRequestService.java:10: error: package ru.classdetail.bot.max.order.model does not exist
+import ru.classdetail.bot.max.order.model.BotOrder;
+                                         ^
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderRequestService.java:11: error: package ru.classdetail.bot.max.order.model does not exist
+import ru.classdetail.bot.max.order.model.OrderStatus;
+                                         ^
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderRequestService.java:12: error: package ru.classdetail.bot.max.order.model does not exist
+import ru.classdetail.bot.max.order.model.StoredFile;
+                                         ^
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderRequestService.java:13: error: package ru.classdetail.bot.max.order.repository does not exist
+import ru.classdetail.bot.max.order.repository.BotFileRepository;
+                                              ^
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderRequestService.java:14: error: package ru.classdetail.bot.max.order.repository does not exist
+import ru.classdetail.bot.max.order.repository.BotOrderRepository;
+                                              ^
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderRequestService.java:15: error: package ru.classdetail.bot.max.order.repository does not exist
+import ru.classdetail.bot.max.order.repository.StoredFileRepository;
+                                              ^
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderRequestService.java:16: error: package ru.classdetail.bot.model does not exist
+import ru.classdetail.bot.model.BotUser;
+                               ^
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderRequestService.java:17: error: package ru.classdetail.bot.repository does not exist
+import ru.classdetail.bot.repository.BotUserRepository;
+                                    ^
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderRequestService.java:25: error: cannot find symbol
+@Slf4j
+ ^
+  symbol: class Slf4j
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderRequestService.java:26: error: cannot find symbol
+@Service
+ ^
+  symbol: class Service
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderRequestService.java:41: error: cannot find symbol
+    private final BotUserRepository botUserRepository;
+                  ^
+  symbol:   class BotUserRepository
+  location: class OrderRequestService
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderRequestService.java:42: error: cannot find symbol
+    private final BotOrderRepository botOrderRepository;
+                  ^
+  symbol:   class BotOrderRepository
+  location: class OrderRequestService
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderRequestService.java:43: error: cannot find symbol
+    private final StoredFileRepository storedFileRepository;
+                  ^
+  symbol:   class StoredFileRepository
+  location: class OrderRequestService
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderRequestService.java:44: error: cannot find symbol
+    private final BotFileRepository botFileRepository;
+                  ^
+  symbol:   class BotFileRepository
+  location: class OrderRequestService
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderRequestService.java:47: error: cannot find symbol
+            BotUserRepository botUserRepository,
+            ^
+  symbol:   class BotUserRepository
+  location: class OrderRequestService
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderRequestService.java:48: error: cannot find symbol
+            BotOrderRepository botOrderRepository,
+            ^
+  symbol:   class BotOrderRepository
+  location: class OrderRequestService
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderRequestService.java:49: error: cannot find symbol
+            StoredFileRepository storedFileRepository,
+            ^
+  symbol:   class StoredFileRepository
+  location: class OrderRequestService
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderRequestService.java:50: error: cannot find symbol
+            BotFileRepository botFileRepository){
+            ^
+  symbol:   class BotFileRepository
+  location: class OrderRequestService
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderRequestService.java:59: error: cannot find symbol
+    public BotOrder createOrder(UUID requestId, Long maxUserId,Long chatId, String filename, String contentType, byte[] bytes){
+           ^
+  symbol:   class BotOrder
+  location: class OrderRequestService
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderRequestService.java:102: error: cannot find symbol
+    public void updateStatus(UUID requestId, OrderStatus status, String reason){
+                                             ^
+  symbol:   class OrderStatus
+  location: class OrderRequestService
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderRequestService.java:109: error: cannot find symbol
+    public OrderFilePayload loadSourcePayload(BotOrder order){
+                                              ^
+  symbol:   class BotOrder
+  location: class OrderRequestService
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderRequestService.java:109: error: cannot find symbol
+    public OrderFilePayload loadSourcePayload(BotOrder order){
+           ^
+  symbol:   class OrderFilePayload
+  location: class OrderRequestService
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderRequestService.java:124: error: cannot find symbol
+    public BotOrder findByRequestId(UUID requestId){
+           ^
+  symbol:   class BotOrder
+  location: class OrderRequestService
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderRequestService.java:130: error: cannot find symbol
+    public StoredFile saveResultFile(BotOrder order, String filename, byte[] bytes){
+                                     ^
+  symbol:   class BotOrder
+  location: class OrderRequestService
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderRequestService.java:130: error: cannot find symbol
+    public StoredFile saveResultFile(BotOrder order, String filename, byte[] bytes){
+           ^
+  symbol:   class StoredFile
+  location: class OrderRequestService
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderRequestService.java:168: error: cannot find symbol
+    public List<BotOrder> findOrdersForRepublish() {
+                ^
+  symbol:   class BotOrder
+  location: class OrderRequestService
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderRequestService.java:276: error: cannot find symbol
+    private BotOrder findOrderForUpdate(UUID requestId) {
+            ^
+  symbol:   class BotOrder
+  location: class OrderRequestService
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderRequestService.java:364: error: cannot find symbol
+    public void markResultProcessed(UUID requestId, OrderStatus status) {
+                                                    ^
+  symbol:   class OrderStatus
+  location: class OrderRequestService
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderRequestService.java:374: error: cannot find symbol
+    public List<BotOrder> findOrdersAwaitingResult(Instant sentBefore, int limit) {
+                ^
+  symbol:   class BotOrder
+  location: class OrderRequestService
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderRequestService.java:383: error: cannot find symbol
+    public List<BotOrder> findAwaitingTimeoutOrders(int limit) {
+                ^
+  symbol:   class BotOrder
+  location: class OrderRequestService
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderRequestService.java:395: error: cannot find symbol
+    public List<BotOrder> findAbandonedAwaitingOrders(int limit) {
+                ^
+  symbol:   class BotOrder
+  location: class OrderRequestService
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderResultProcessor.java:3: error: package com.fasterxml.jackson.databind does not exist
+import com.fasterxml.jackson.databind.ObjectMapper;
+                                     ^
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderResultProcessor.java:4: error: package jakarta.transaction does not exist
+import jakarta.transaction.Transactional;
+                          ^
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderResultProcessor.java:5: error: package lombok.extern.slf4j does not exist
+import lombok.extern.slf4j.Slf4j;
+                          ^
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderResultProcessor.java:6: error: package org.springframework.amqp.core does not exist
+import org.springframework.amqp.core.Message;
+                                    ^
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderResultProcessor.java:7: error: package org.springframework.stereotype does not exist
+import org.springframework.stereotype.Service;
+                                     ^
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderResultProcessor.java:8: error: package ru.classdetail.bot.max.order.data does not exist
+import ru.classdetail.bot.max.order.data.OrderJsonError;
+                                        ^
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderResultProcessor.java:9: error: package ru.classdetail.bot.max.order.data does not exist
+import ru.classdetail.bot.max.order.data.OrderJsonResult;
+                                        ^
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderResultProcessor.java:10: error: package ru.classdetail.bot.max.order.model does not exist
+import ru.classdetail.bot.max.order.model.BotOrder;
+                                         ^
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderResultProcessor.java:11: error: package ru.classdetail.bot.max.order.model does not exist
+import ru.classdetail.bot.max.order.model.OrderStatus;
+                                         ^
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderResultProcessor.java:12: error: package ru.classdetail.bot.max.order.model does not exist
+import ru.classdetail.bot.max.order.model.StoredFile;
+                                         ^
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderResultProcessor.java:13: error: package ru.classdetail.bot.max.service.sender does not exist
+import ru.classdetail.bot.max.service.sender.MessageSender;
+                                            ^
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderResultProcessor.java:24: error: cannot find symbol
+@Slf4j
+ ^
+  symbol: class Slf4j
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderResultProcessor.java:25: error: cannot find symbol
+@Service
+ ^
+  symbol: class Service
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderResultProcessor.java:43: error: cannot find symbol
+    private final ObjectMapper objectMapper;
+                  ^
+  symbol:   class ObjectMapper
+  location: class OrderResultProcessor
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderResultProcessor.java:45: error: cannot find symbol
+    private final MaxFileUploadService maxFileUploadService;
+                  ^
+  symbol:   class MaxFileUploadService
+  location: class OrderResultProcessor
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderResultProcessor.java:46: error: cannot find symbol
+    private final MessageSender messageSender;
+                  ^
+  symbol:   class MessageSender
+  location: class OrderResultProcessor
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderResultProcessor.java:49: error: cannot find symbol
+            ObjectMapper objectMapper,
+            ^
+  symbol:   class ObjectMapper
+  location: class OrderResultProcessor
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderResultProcessor.java:51: error: cannot find symbol
+            MaxFileUploadService maxFileUploadService,
+            ^
+  symbol:   class MaxFileUploadService
+  location: class OrderResultProcessor
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderResultProcessor.java:52: error: cannot find symbol
+            MessageSender messageSender){
+            ^
+  symbol:   class MessageSender
+  location: class OrderResultProcessor
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderResultProcessor.java:59: error: cannot find symbol
+    public void process(Message message) {
+                        ^
+  symbol:   class Message
+  location: class OrderResultProcessor
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderResultProcessor.java:158: error: cannot find symbol
+            BotOrder order,
+            ^
+  symbol:   class BotOrder
+  location: class OrderResultProcessor
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderResultProcessor.java:259: error: cannot find symbol
+    private void processError(BotOrder order, byte[] body) {
+                              ^
+  symbol:   class BotOrder
+  location: class OrderResultProcessor
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderResultProcessor.java:402: error: cannot find symbol
+    private void validateResult(OrderJsonResult result) {
+                                ^
+  symbol:   class OrderJsonResult
+  location: class OrderResultProcessor
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderResultProcessor.java:433: error: cannot find symbol
+    private void validateContentType(Message message, String expected) {
+                                     ^
+  symbol:   class Message
+  location: class OrderResultProcessor
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderResultProcessor.java:445: error: cannot find symbol
+    private void validateFileSizeHeader(Message message) {
+                                        ^
+  symbol:   class Message
+  location: class OrderResultProcessor
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderResultProcessor.java:473: error: cannot find symbol
+    private String formatSummary(OrderJsonResult result) {
+                                 ^
+  symbol:   class OrderJsonResult
+  location: class OrderResultProcessor
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderResultProcessor.java:506: error: cannot find symbol
+    private String stringHeader(Message message, String name) {
+                                ^
+  symbol:   class Message
+  location: class OrderResultProcessor
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderRequestService.java:58: error: cannot find symbol
+    @Transactional
+     ^
+  symbol:   class Transactional
+  location: class OrderRequestService
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderRequestService.java:101: error: cannot find symbol
+    @Transactional
+     ^
+  symbol:   class Transactional
+  location: class OrderRequestService
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderRequestService.java:108: error: cannot find symbol
+    @Transactional
+     ^
+  symbol:   class Transactional
+  location: class OrderRequestService
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderRequestService.java:123: error: cannot find symbol
+    @Transactional(readOnly = true)
+     ^
+  symbol:   class Transactional
+  location: class OrderRequestService
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderRequestService.java:129: error: cannot find symbol
+    @Transactional
+     ^
+  symbol:   class Transactional
+  location: class OrderRequestService
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderRequestService.java:167: error: cannot find symbol
+    @Transactional(readOnly = true)
+     ^
+  symbol:   class Transactional
+  location: class OrderRequestService
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderRequestService.java:178: error: cannot find symbol
+    @Transactional
+     ^
+  symbol:   class Transactional
+  location: class OrderRequestService
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderRequestService.java:197: error: cannot find symbol
+    @Transactional
+     ^
+  symbol:   class Transactional
+  location: class OrderRequestService
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderRequestService.java:211: error: cannot find symbol
+    @Transactional
+     ^
+  symbol:   class Transactional
+  location: class OrderRequestService
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderRequestService.java:221: error: cannot find symbol
+    @Transactional
+     ^
+  symbol:   class Transactional
+  location: class OrderRequestService
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderRequestService.java:237: error: cannot find symbol
+    @Transactional
+     ^
+  symbol:   class Transactional
+  location: class OrderRequestService
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderRequestService.java:253: error: cannot find symbol
+    @Transactional
+     ^
+  symbol:   class Transactional
+  location: class OrderRequestService
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderRequestService.java:291: error: cannot find symbol
+    @Transactional
+     ^
+  symbol:   class Transactional
+  location: class OrderRequestService
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderRequestService.java:313: error: cannot find symbol
+    @Transactional(readOnly = true)
+     ^
+  symbol:   class Transactional
+  location: class OrderRequestService
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderRequestService.java:330: error: cannot find symbol
+    @Transactional
+     ^
+  symbol:   class Transactional
+  location: class OrderRequestService
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderRequestService.java:340: error: cannot find symbol
+    @Transactional
+     ^
+  symbol:   class Transactional
+  location: class OrderRequestService
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderRequestService.java:350: error: cannot find symbol
+    @Transactional
+     ^
+  symbol:   class Transactional
+  location: class OrderRequestService
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderRequestService.java:363: error: cannot find symbol
+    @Transactional
+     ^
+  symbol:   class Transactional
+  location: class OrderRequestService
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderRequestService.java:373: error: cannot find symbol
+    @Transactional(readOnly = true)
+     ^
+  symbol:   class Transactional
+  location: class OrderRequestService
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderRequestService.java:382: error: cannot find symbol
+    @Transactional(readOnly = true)
+     ^
+  symbol:   class Transactional
+  location: class OrderRequestService
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderRequestService.java:394: error: cannot find symbol
+    @Transactional(readOnly = true)
+     ^
+  symbol:   class Transactional
+  location: class OrderRequestService
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderRequestService.java:403: error: cannot find symbol
+    @Transactional
+     ^
+  symbol:   class Transactional
+  location: class OrderRequestService
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderRequestService.java:418: error: cannot find symbol
+    @Transactional
+     ^
+  symbol:   class Transactional
+  location: class OrderRequestService
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderRequestService.java:60: error: cannot find symbol
+        BotUser botUser = botUserRepository.findByMaxUserId(maxUserId)
+        ^
+  symbol:   class BotUser
+  location: class OrderRequestService
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderRequestService.java:64: error: cannot find symbol
+        BotOrder order = new BotOrder();
+        ^
+  symbol:   class BotOrder
+  location: class OrderRequestService
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderRequestService.java:64: error: cannot find symbol
+        BotOrder order = new BotOrder();
+                             ^
+  symbol:   class BotOrder
+  location: class OrderRequestService
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderRequestService.java:67: error: package OrderStatus does not exist
+        order.setStatus(OrderStatus.PENDING.name());
+                                   ^
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderRequestService.java:73: error: cannot find symbol
+        StoredFile storedFile = new StoredFile();
+        ^
+  symbol:   class StoredFile
+  location: class OrderRequestService
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderRequestService.java:73: error: cannot find symbol
+        StoredFile storedFile = new StoredFile();
+                                    ^
+  symbol:   class StoredFile
+  location: class OrderRequestService
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderRequestService.java:88: error: cannot find symbol
+        BotFile botFile = new BotFile();
+        ^
+  symbol:   class BotFile
+  location: class OrderRequestService
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderRequestService.java:88: error: cannot find symbol
+        BotFile botFile = new BotFile();
+                              ^
+  symbol:   class BotFile
+  location: class OrderRequestService
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderRequestService.java:103: error: cannot find symbol
+        BotOrder order = botOrderRepository.findByRequestId(requestId)
+        ^
+  symbol:   class BotOrder
+  location: class OrderRequestService
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderRequestService.java:110: error: cannot find symbol
+        BotOrder manageOrder = botOrderRepository.findByRequestId(order.getRequestId())
+        ^
+  symbol:   class BotOrder
+  location: class OrderRequestService
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderRequestService.java:112: error: cannot find symbol
+        StoredFile storedFile = storedFileRepository.findFirstByOrderIdAndKind(manageOrder.getId(), "ORDER_SOURCE")
+        ^
+  symbol:   class StoredFile
+  location: class OrderRequestService
+tmp_syntax\src\ru\classdetail\bot\max\order\service\OrderRequestService.java:114: error: cannot find symbol
+        BotFile file = botFileRepository.findByStoredFileId(storedFile.getId())
+        ^
+  symbol:   class BotFile
+  location: class OrderRequestService
+100 errors
+only showing the first 100 errors, of 163 total; use -Xmaxerrs if you would like to see more

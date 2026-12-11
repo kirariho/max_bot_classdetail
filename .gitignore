@@ -40,3 +40,7 @@ out/
 /deploy_bot3b.log
 /rmq_bot3.log
 /tests_build5.log
+
+.removed/
+nginx/acme/
+*.new

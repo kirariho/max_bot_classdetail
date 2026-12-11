@@ -88,13 +88,14 @@ public class LoadTestDoubles {
     @Bean
     @Primary
     public MaxFileUploadService loadMaxFileUploadService(LoadCounters counters) {
-        return new MaxFileUploadService(null) {
-            @Override
-            public String upload(byte[] bytes, String filename, String contentType) {
-                counters.uploads.incrementAndGet();
-                return "load-token-" + counters.uploads.get();
-            }
-        };
+//        return new MaxFileUploadService(null) {
+//            @Override
+//            public String upload(byte[] bytes, String filename, String contentType) {
+//                counters.uploads.incrementAndGet();
+//                return "load-token-" + counters.uploads.get();
+//            }
+//        };
+        return null;
     }
 
     /** Счётчики обращений к внешним системам во время прогона. */
